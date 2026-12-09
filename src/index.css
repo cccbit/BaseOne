@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+/* =========================================================================
+ * BaseOne Design System — Soft Bento Surface & Floating Navigation
+ * Follows Modern Web Guidance:
+ *   - dark-mode-toggle: keep root color-scheme as `light dark`, map <meta> via :has()
+ *   - dialog: native <dialog> overscroll-behavior containment without html/body scroll lock
+ *   - customize-scrollbar-color-and-thickness: standard scrollbar-color/width + @supports fallback
+ * ========================================================================= */
+
+:root {
+  color-scheme: light dark;
+
+  /* Light Palette — Soft Mist Canvas + Pure White Floating Bento Cards */
+  --bg-app: #f3f5f8;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f5f6f9;
+  --bg-surface-hover: #ebeff5;
+  --bg-pill-active: #ffffff;
+  --bg-active-nav: #eff4ff;
+
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-strong: rgba(15, 23, 42, 0.14);
+
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.035), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --shadow-card-hover: 0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --shadow-pill: 0 4px 16px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.02);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #7c899f;
+
+  /* Unified Single Accent: Pure Modern Blue (No black/blue accent clash) */
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-soft: #e9f0fe;
+  --brand-fg: #ffffff;
+
+  --ink-solid: #2563eb;
+  --ink-solid-fg: #ffffff;
+
+  --status-success: #059669;
+  --status-success-bg: #ecfdf5;
+  --status-warning: #d97706;
+  --status-warning-bg: #fffbeb;
+  --status-danger: #dc2626;
+  --status-danger-bg: #fef2f2;
+
+  /* Dark Hero Focus Card */
+  --hero-bg: #111622;
+  --hero-surface: #1b2233;
+  --hero-fg: #f8fafc;
+  --hero-muted: #94a3b8;
+
+  /* Terminal / Log Surface */
+  --log-bg: #0f141f;
+  --log-surface: #151b29;
+  --log-fg: #e2e8f0;
+  --log-border: rgba(255, 255, 255, 0.08);
+
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-track: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg-app: #0b0e14;
+    --bg-surface: #141821;
+    --bg-surface-subtle: #1b212e;
+    --bg-surface-hover: #232a3a;
+    --bg-pill-active: #232a3a;
+    --bg-active-nav: #172544;
+
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.14);
+
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.38);
+    --shadow-pill: 0 6px 20px rgba(0, 0, 0, 0.3);
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #7c899f;
+
+    --ink-solid: #3b82f6;
+    --ink-solid-fg: #ffffff;
+
+    --brand: #3b82f6;
+    --brand-hover: #2563eb;
+    --brand-soft: rgba(59, 130, 246, 0.15);
+    --brand-fg: #ffffff;
+
+    --status-success: #34d399;
+    --status-success-bg: rgba(16, 185, 129, 0.14);
+    --status-warning: #fbbf24;
+    --status-warning-bg: rgba(245, 158, 11, 0.14);
+    --status-danger: #f87171;
+    --status-danger-bg: rgba(239, 68, 68, 0.14);
+
+    --hero-bg: #182032;
+    --hero-surface: #222c42;
+    --hero-fg: #f8fafc;
+    --hero-muted: #94a3b8;
+
+    --log-bg: #090c12;
+    --log-surface: #101520;
+    --log-fg: #e2e8f0;
+    --log-border: rgba(255, 255, 255, 0.07);
+
+    --scrollbar-thumb: #334155;
+    --scrollbar-track: transparent;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+
+  --bg-app: #0b0e14;
+  --bg-surface: #141821;
+  --bg-surface-subtle: #1b212e;
+  --bg-surface-hover: #232a3a;
+  --bg-pill-active: #232a3a;
+  --bg-active-nav: #172544;
+
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-pill: 0 6px 20px rgba(0, 0, 0, 0.3);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #7c899f;
+
+  --ink-solid: #3b82f6;
+  --ink-solid-fg: #ffffff;
+
+  --brand: #3b82f6;
+  --brand-hover: #2563eb;
+  --brand-soft: rgba(59, 130, 246, 0.15);
+  --brand-fg: #ffffff;
+
+  --status-success: #34d399;
+  --status-success-bg: rgba(16, 185, 129, 0.14);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
+
+  --hero-bg: #182032;
+  --hero-surface: #222c42;
+  --hero-fg: #f8fafc;
+  --hero-muted: #94a3b8;
+
+  --log-bg: #090c12;
+  --log-surface: #101520;
+  --log-fg: #e2e8f0;
+  --log-border: rgba(255, 255, 255, 0.07);
+
+  --scrollbar-thumb: #334155;
+  --scrollbar-track: transparent;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei",
+    Inter, Roboto, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+}
+
+/* Custom Scrollbar — Standard properties first, legacy fallback guarded by @supports */
+.baseone-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .baseone-scroll {
+    scrollbar-width: auto;
+  }
+  .baseone-scroll::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .baseone-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+  .baseone-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* Native <dialog> styling — only display when [open], contain overscroll */
+dialog.baseone-dialog {
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  max-height: calc(100vh - 48px);
+  max-width: calc(100vw - 48px);
+  margin: auto;
+  overflow: hidden;
+}
+
+dialog.baseone-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.baseone-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.baseone-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
