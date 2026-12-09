@@ -1,4 +1,5 @@
 # BaseOne — 本地开发网站管理工具
+[简体中文](https://github.com/cccbit/BaseOne/README.md)
 
 > **一个地方管理本地所有项目。**
 
