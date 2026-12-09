@@ -1,46 +1,46 @@
 # BaseOne — Local Development Hub
+[简体中文](https://github.com/cccbit/BaseOne/docs/zh-CN.md)
 
-> **One place for all your local projects.**
+> **A single hub for all your local projects.**
 
-BaseOne 是一款跨平台、极速轻量的本地开发项目管理桌面工具，基于 **Tauri 2 + Rust (Tokio) + React + TypeScript + SQLite** 构建，帮助开发者通过统一界面集中管理本地网站项目、开发环境、多项目运行进程、实时日志与静态构建任务。
+BaseOne is a cross-platform, ultra-fast, and lightweight desktop tool for managing local development projects. Built using **Tauri 2 + Rust (Tokio) + React + TypeScript + SQLite**, it provides a unified interface for developers to manage local web projects, development environments, running processes, real-time logs, and static build tasks.
 
-## 核心能力（MVP）
+## Core Capabilities (MVP)
 
-- **Dashboard 工作台**：展示项目总数、运行中/已停止统计、环境异常提示、活跃服务快捷操作、最近项目与最近构建记录。
-- **Projects 项目管理**：支持手动选择目录与目录自动扫描导入；静态识别 `package.json`、lockfiles（pnpm/npm/yarn/bun）、`pyproject.toml`、`requirements.txt`、`Cargo.toml`、`index.html` 等配置；支持多运行任务、标签/分类筛选、收藏、目录重新定位、默认编辑器/浏览器唤起；删除项目仅删除 BaseOne 记录，绝不删除本地文件。
-- **Environments 环境管理**：按需检测 Node.js、npm、pnpm、Yarn、Bun、Git、Python、Java JDK 的安装状态、版本号、多路径与 PATH 配置；自动核对项目 `engines` / `.nvmrc` / `.node-version` / `pyproject.toml` 兼容性并提供官方安装指引与操作计划。
-- **Runtime 运行管理**：支持多项目并行运行、启动前环境与端口占用检查、自动提取本地访问 URL、实时流式日志（ANSI 渲染、stdout/stderr 过滤、搜索、暂停滚动、复制、导出、敏感环境变量自动脱敏）以及跨平台进程树彻底清理（Windows Win32 Job Objects / macOS & Linux `setsid` 进程组）。
-- **Build 构建管理**：支持自定义构建命令与输出目录（`dist` / `build` / `out` / `public` 或任意子目录）、实时构建日志、构建耗时、产物文件数量与总大小统计、打开产物目录及构建历史。
-- **Settings 与数据持久化**：浅色默认主题 + 深色/跟随系统模式、默认工具偏好、本地 SQLite 版本化迁移、数据库安全备份与恢复。
+- **Dashboard**: Provides an overview of your projects, including total counts, status (running/stopped), environment alerts, quick actions for active services, recent projects, and recent build history.
+- **Project Management**: Supports manual directory selection and automatic scanning/importing. It intelligently detects configuration files such as `package.json`, lockfiles (pnpm/npm/yarn/bun), `pyproject.toml`, `requirements.txt`, `Cargo.toml`, and `index.html`. Features include multi-task execution, tagging/categorization, favoriting, directory remapping, and launching projects in your preferred editor or browser. Deleting a project from BaseOne only removes the record—your local files remain untouched.
+- **Environment Management**: Detects the installation status, version, and PATH configuration for tools like Node.js, npm, pnpm, Yarn, Bun, Git, Python, and Java JDK. It automatically checks for compatibility with project-specific configurations (e.g., `engines`, `.nvmrc`, `.node-version`, or `pyproject.toml`) and provides official installation guides and actionable setup plans.
+- **Runtime Management**: Supports running multiple projects concurrently. Includes pre-execution checks for environment readiness and port availability, automatic detection of local access URLs, and real-time streaming logs (with ANSI rendering, stdout/stderr filtering, search, scroll-pause, copy/export functions, and automatic masking of sensitive environment variables). Also ensures clean process termination across platforms (utilizing Windows Win32 Job Objects, or `setsid` process groups on macOS and Linux). - **Build Management**: Supports custom build commands and output directories (e.g., `dist`, `build`, `out`, `public`, or any subdirectory). Features include real-time build logs, build duration tracking, statistics on the number and total size of output files, quick access to the output directory, and a build history.
+- **Settings and Data Persistence**: Offers light (default), dark, and system-synced theme modes; configurable tool preferences; local SQLite database with versioned migrations; and secure database backup and recovery.
 
-## 开发与构建
+## Development and Build
 
-### 环境要求
+### Prerequisites
 
-- **Rust**：1.77+（`cargo` / `rustc`）
-- **Node.js**：20+ 与 **pnpm**：9+
-- **平台原生 WebView 依赖**：
-  - **Windows 10/11**：Microsoft Edge WebView2（系统内置或通过安装包引导）
-  - **macOS 11+**：Xcode Command Line Tools（原生 WebKit，支持 Apple Silicon 与 Intel）
-  - **Linux**：`libwebkit2gtk-4.1-dev`、`libappindicator3-dev`、`librsvg2-dev`、`patchelf`
+- **Rust**: 1.77+ (`cargo` / `rustc`)
+- **Node.js**: 20+ and **pnpm**: 9+
+- **Platform-Specific WebView Dependencies**:
+- **Windows 10/11**: Microsoft Edge WebView2 (built into the OS or installable via a bootstrapper)
+- **macOS 11+**: Xcode Command Line Tools (uses native WebKit; supports both Apple Silicon and Intel)
+- **Linux**: `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf`
 
-### 常用命令
+### Common Commands
 
 ```bash
-# 安装前端依赖
+# Install frontend dependencies
 pnpm install
 
-# 启动桌面端开发模式
+# Launch the desktop application in development mode
 pnpm tauri dev
 
-# 前端类型检查与构建
+# Perform frontend type checking and build
 pnpm build
 
-# 运行 Rust 单元测试与端到端集成测试
+# Run Rust unit tests and end-to-end integration tests
 cd src-tauri && cargo test -- --nocapture
 
-# 构建当前平台 Release 桌面安装包
+# Build a release-ready desktop installer for the current platform
 pnpm tauri build
 ```
 
-更多架构设计与数据模型说明请参阅 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+For further details on architectural design and data models, please refer to [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
