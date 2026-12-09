@@ -1,5 +1,5 @@
 # BaseOne — Local Development Hub
-[简体中文](https://github.com/cccbit/BaseOne/docs/zh-CN.md)
+[简体中文](https://github.com/cccbit/BaseOne/blob/main/docs/zh-CN.md)
 
 > **A single hub for all your local projects.**
 
